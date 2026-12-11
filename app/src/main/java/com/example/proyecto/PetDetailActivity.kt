@@ -1,5 +1,6 @@
 package com.example.proyecto
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -15,6 +16,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.proyecto.domain.model.AdoptionStatus
 import com.example.proyecto.util.EXTRA_PET_ID
 import com.example.proyecto.util.labelRes
 import com.example.proyecto.util.util
@@ -81,6 +83,11 @@ class PetDetailActivity : AppCompatActivity() {
             )
         })
 
+        val btnChangeStatus = findViewById<Button>(R.id.btnChangeStatus_PetDetail)
+        btnChangeStatus.setOnClickListener(View.OnClickListener { view ->
+            showStatusDialog()
+        })
+
         btnDelete.setOnClickListener(View.OnClickListener { view ->
             util.showDialogCondition(
                 this,
@@ -124,6 +131,43 @@ class PetDetailActivity : AppCompatActivity() {
                     e.message.toString(),
                     Toast.LENGTH_LONG
                 ).show()
+            }
+        }
+    }
+
+    private fun showStatusDialog() {
+        val statuses = AdoptionStatus.entries
+        val labels = statuses.map { getString(it.labelRes()) }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.change_status_title))
+            .setItems(labels) { _, which ->
+                util.showDialogCondition(
+                    this,
+                    getString(R.string.question_change_status)
+                ) { changeStatus(statuses[which]) }
+            }
+            .show()
+    }
+
+    private fun changeStatus(status: AdoptionStatus) {
+        val progressDialog = util.showProgressDialog(this, getString(R.string.text_saving))
+        lifecycleScope.launch {
+            try {
+                petViewModel.changeStatus(petId, status)
+                Toast.makeText(
+                    this@PetDetailActivity,
+                    getString(R.string.message_status_changed),
+                    Toast.LENGTH_LONG
+                ).show()
+                loadPet()
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@PetDetailActivity,
+                    e.message.toString(),
+                    Toast.LENGTH_LONG
+                ).show()
+            } finally {
+                progressDialog.dismiss()
             }
         }
     }

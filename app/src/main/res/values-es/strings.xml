@@ -147,4 +147,8 @@
     <string name="hint_latitude">Ej. 9.9281</string>
     <string name="field_longitude">Longitud *</string>
     <string name="hint_longitude">Ej. -84.0907</string>
+    <string name="change_status">Cambiar estado</string>
+    <string name="change_status_title">Estado de adopción</string>
+    <string name="question_change_status">¿Desea cambiar el estado de adopción de esta mascota?</string>
+    <string name="message_status_changed">Estado de adopción actualizado</string>
 </resources>

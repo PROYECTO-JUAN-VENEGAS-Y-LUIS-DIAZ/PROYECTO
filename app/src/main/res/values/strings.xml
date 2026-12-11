@@ -181,4 +181,8 @@
     <string name="hint_latitude">E.g. 9.9281</string>
     <string name="field_longitude">Longitude *</string>
     <string name="hint_longitude">E.g. -84.0907</string>
+    <string name="change_status">Change status</string>
+    <string name="change_status_title">Adoption status</string>
+    <string name="question_change_status">Do you want to change the adoption status of this pet?</string>
+    <string name="message_status_changed">Adoption status updated</string>
 </resources>

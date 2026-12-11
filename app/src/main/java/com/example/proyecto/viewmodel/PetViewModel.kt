@@ -43,6 +43,12 @@ class PetViewModel(application: Application) :
             throw Exception("It's not possible to update the pet. because it does not exist.")
     }
 
+    suspend fun changeStatus(id: Long, status: AdoptionStatus) {
+        val pet = repository.getPetById(id)
+            ?: throw Exception("It's not possible to change the status. because the pet does not exist.")
+        repository.updatePet(pet.copy(status = status))
+    }
+
     suspend fun removePet(id: Long) {
         if (repository.getPetById(id) != null)
             repository.deletePet(id)
@@ -61,4 +67,3 @@ class PetViewModel(application: Application) :
         }
     }
 }
-
