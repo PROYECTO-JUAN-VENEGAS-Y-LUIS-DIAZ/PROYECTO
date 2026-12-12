@@ -1,12 +1,19 @@
 package com.example.proyecto
 
 import android.app.Application
-import com.example.proyecto.data.memory.MemoryDataRepository
+import com.example.proyecto.data.local.AppDatabase
+import com.example.proyecto.data.local.RoomDataRepository
 import com.example.proyecto.viewmodel.AdoptaPetViewModelFactory
 
 class AdoptaPetApplication : Application() {
 
-    val repository: MemoryDataRepository by lazy { MemoryDataRepository(this) }
+    val database: AppDatabase by lazy {
+        AppDatabase.getDatabase(this)
+    }
+
+    val repository: RoomDataRepository by lazy {
+        RoomDataRepository(database.petDao(), database.shelterDao())
+    }
 
     val viewModelFactory: AdoptaPetViewModelFactory by lazy {
         AdoptaPetViewModelFactory(
