@@ -55,7 +55,7 @@ La aplicación usa Room. Los datos se conservan al cerrar la aplicación.
 
 ### Razón
 
-No se pudieron completar estas 3 funcionalidades (cámara o galería, mapa real con la ubicación del usuario e inicio de sesión) porque no fueron temas que desarrollamos en clases.
+No se pudieron completar estas 3 funcionalidades (cámara o galería, mapa real con la ubicación del usuario e inicio de sesión) porque no fueron temas que terminamos de ver en clases.
 
 ## Video de demostración
 
