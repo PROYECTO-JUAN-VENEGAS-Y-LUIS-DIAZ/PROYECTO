@@ -21,6 +21,48 @@ AdoptaPet conecta a personas que quieren adoptar con refugios de animales. Permi
 - Cámara o galería: foto de la mascota al registrarla o editarla.
 - Dialog: filtros y confirmación al eliminar.
 - Mapa: ubicación de los refugios cercanos.
+- Base de datos: persistencia local con Room (SQLite) para mascotas y refugios.
+- CRUD completo de mascotas y de refugios, con búsqueda por ID en modo edición.
+- Dialog de confirmación al actualizar y al eliminar.
+
+## Base de datos
+
+La aplicación usa Room. Los datos se conservan al cerrar la aplicación.
+
+- `PetEntity` y `ShelterEntity`: tablas `pets` y `shelters`.
+- `PetDao` y `ShelterDao`: operaciones de consulta, inserción, actualización y eliminación.
+- `Converters`: convierte los enums a texto para guardarlos.
+- `AppDatabase`: crea la base de datos `adoptapet_database` y carga los datos iniciales desde `pets.json` y `shelters.json` la primera vez.
+- `RoomDataRepository`: implementa `PetRepository` y `ShelterRepository` sobre los DAO.
+
+## Estado del proyecto
+
+### Completado
+
+- CRUD completo de mascotas (`PetFormActivity`) y de refugios (`ShelterFormActivity`).
+- Búsqueda por ID en modo edición.
+- Cuadro de diálogo de confirmación al actualizar y al eliminar.
+- Base de datos Room con datos iniciales.
+- Catálogo con búsqueda y filtros.
+- Lista de refugios ordenada por distancia.
+- Cambio de estado de adopción (Disponible, En proceso, Adoptado) desde el detalle de la mascota, con diálogo de confirmación.
+
+### Pendiente
+
+- Cámara o galería para la foto de la mascota.
+- Mapa real con la ubicación del usuario.
+- Inicio de sesión.
+
+### Razón
+
+No se pudieron completar estas 3 funcionalidades (cámara o galería, mapa real con la ubicación del usuario e inicio de sesión) porque no fueron temas que terminamos de ver en clases.
+
+## Video de demostración
+
+[Video_Parte_01_LuisDiaz](https://youtu.be/W0Z6vq1iENE)
+
+[Video_Parte_02_JuanVenegas](https://youtu.be/QUFOO4PHWCM)
+
 
 ## Mockups
 
